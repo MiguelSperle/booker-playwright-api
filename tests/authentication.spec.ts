@@ -11,4 +11,24 @@ test.describe('API Tests - Authentication', () => {
 
         expect(data.token).toBeTruthy();
     });
+
+    const incorrectCredentials: {
+        scenario: string; username: string; password: string;
+    }[] = [
+            { scenario: 'an incorrect password', username: user.credentials.username, password: 'incorrect_password' },
+            { scenario: 'an incorrect username', username: 'incorrect_username', password: user.credentials.password },
+            { scenario: 'an incorrect username and password', username: 'incorrect_username', password: 'incorrect_password' }
+        ];
+
+    for (const { scenario, username, password } of incorrectCredentials) {
+        test(`should return an error when trying to authenticate the user with ${scenario}`, async ({ cm }) => {
+            const response = await cm.onAuthenticationClient().authenticate({ username, password });
+
+            expect(response.status()).toBe(200);
+
+            const responseBody: { reason: string } = await response.json();
+
+            expect(responseBody.reason).toBe('Bad credentials');
+        });
+    }
 });

@@ -12,4 +12,11 @@ test.describe('API Tests - Booking', () => {
         expect(data.bookingid).toBeGreaterThan(0);
         expect(data.booking).toEqual(booking);
     });
+
+    test('should delete a booking', { tag: '@smoke' }, async ({ cm, bookingid, token }) => {
+        const response = await cm.onBookingClient().delete(bookingid, token);
+
+        expect(response.status()).toBe(201);
+        expect(await response.text()).toBe('Created');
+    });
 });

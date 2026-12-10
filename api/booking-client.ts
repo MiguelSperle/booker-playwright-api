@@ -11,10 +11,18 @@ import { Booking } from '../data/booking';
  * são os testes que mudam.
 **/
 
+const authenticationHeaders = (token: string) => {
+    return { Cookie: `token=${token}` };
+};
+
 export class BookingClient {
     constructor(private readonly request: APIRequestContext) { }
 
     create(booking: Booking): Promise<APIResponse> {
         return this.request.post('/booking', { data: booking });
+    }
+
+    delete(bookingId: number, token: string): Promise<APIResponse> {
+        return this.request.delete(`/booking/${bookingId}`, { headers: authenticationHeaders(token) })
     }
 }
