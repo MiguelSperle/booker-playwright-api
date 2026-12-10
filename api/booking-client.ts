@@ -1,0 +1,20 @@
+import { APIRequestContext, APIResponse } from '@playwright/test';
+import { Booking } from '../data/booking';
+
+/**
+ * Responsabilidade: saber como chamar os endpoints de autenticação
+ * (método, URL, body e headers) e devolver a resposta como APIResponse.
+ *
+ * Não faz asserções nem interpreta o resultado. O que é esperado
+ * (status, conteúdo, mensagens de erro) fica nos testes. Quando a
+ * API muda, este arquivo muda. Quando o comportamento esperado muda,
+ * são os testes que mudam.
+**/
+
+export class BookingClient {
+    constructor(private readonly request: APIRequestContext) { }
+
+    create(booking: Booking): Promise<APIResponse> {
+        return this.request.post('/booking', { data: booking });
+    }
+}
