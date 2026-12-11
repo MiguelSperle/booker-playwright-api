@@ -26,9 +26,9 @@ test.describe('API Tests - Authentication', () => {
 
             expect(response.status()).toBe(200);
 
-            const responseBody: { reason: string } = await response.json();
+            const data: { reason: string } = await response.json();
 
-            expect(responseBody.reason).toBe('Bad credentials');
+            expect(data.reason).toBe('Bad credentials');
         });
     }
 
@@ -46,9 +46,9 @@ test.describe('API Tests - Authentication', () => {
 
             expect(response.status()).toBe(200);
 
-            const responseBody: { reason: string } = await response.json();
+            const data: { reason: string } = await response.json();
 
-            expect(responseBody.reason).toBe('Bad credentials');
+            expect(data.reason).toBe('Bad credentials');
         });
     }
 });

@@ -11,8 +11,8 @@ import { Booking } from '../data/booking';
  * são os testes que mudam.
 **/
 
-const authenticationHeaders = (token: string) => {
-    return { Cookie: `token=${token}` };
+const authenticationHeaders = (token?: string): Record<string, string> => {
+    return token ? { Cookie: `token=${token}` } : {};
 };
 
 export class BookingClient {
@@ -22,7 +22,15 @@ export class BookingClient {
         return this.request.post('/booking', { data: booking });
     }
 
-    delete(bookingId: number, token: string): Promise<APIResponse> {
-        return this.request.delete(`/booking/${bookingId}`, { headers: authenticationHeaders(token) })
+    delete(bookingId: number, token?: string): Promise<APIResponse> {
+        return this.request.delete(`/booking/${bookingId}`, { headers: authenticationHeaders(token) });
+    }
+
+    getBookings(filters?: { firstname: string; lastname: string; checkin?: string; checkout?: string; }): Promise<APIResponse> {
+        return this.request.get('/booking', { params: filters });
+    }
+
+    getBooking(id: number): Promise<APIResponse> {
+        return this.request.get(`/booking/${id}`);
     }
 }
