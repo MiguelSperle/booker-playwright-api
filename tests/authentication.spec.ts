@@ -31,4 +31,24 @@ test.describe('API Tests - Authentication', () => {
             expect(responseBody.reason).toBe('Bad credentials');
         });
     }
+
+    const emptyFields: {
+        scenario: string; username: string; password: string;
+    }[] = [
+            { scenario: 'all fields are empty', username: '', password: '' },
+            { scenario: 'the username field is empty', username: '', password: user.credentials.username },
+            { scenario: 'the password field is empty', username: user.credentials.username, password: '' }
+        ];
+
+    for (const { scenario, username, password } of emptyFields) {
+        test(`should return an error when trying to authenticate the user when ${scenario}`, async ({ cm }) => {
+            const response = await cm.onAuthenticationClient().authenticate({ username, password });
+
+            expect(response.status()).toBe(200);
+
+            const responseBody: { reason: string } = await response.json();
+
+            expect(responseBody.reason).toBe('Bad credentials');
+        });
+    }
 });
