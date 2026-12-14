@@ -1,7 +1,7 @@
 import { test as base } from '@playwright/test';
 import { ClientManager } from '../api/manager/client-manager';
 import { user } from '../data/user';
-import { Booking, booking } from '../data/booking';
+import { Booking, buildBooking } from '../data/booking-factory';
 
 type TestFixtures = {
     cm: ClientManager;
@@ -26,12 +26,8 @@ export const test = base.extend<TestFixtures>({
         const bookingidsCreated = new Set<number>();
 
         await use({
-            track: (bookingid) => {
-                bookingidsCreated.add(bookingid);
-            },
-            untrack: (bookingid) => {
-                bookingidsCreated.delete(bookingid);
-            }
+            track: (bookingid) => { bookingidsCreated.add(bookingid); },
+            untrack: (bookingid) => { bookingidsCreated.delete(bookingid); }
         });
 
         for (const bookingidCreated of bookingidsCreated) {
@@ -40,7 +36,7 @@ export const test = base.extend<TestFixtures>({
     },
 
     bookingCreated: async ({ cm, bookingTracker }, use) => {
-        const response = await cm.onBookingClient().create(booking);
+        const response = await cm.onBookingClient().create(buildBooking());
 
         const data: { bookingid: number; booking: Booking } = await response.json();
 

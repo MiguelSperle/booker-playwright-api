@@ -1,5 +1,5 @@
 import { APIRequestContext, APIResponse } from '@playwright/test';
-import { Booking } from '../data/booking';
+import { Booking } from '../data/booking-factory';
 
 /**
  * Responsabilidade: saber como chamar os endpoints de autenticação
@@ -22,11 +22,11 @@ export class BookingClient {
         return this.request.post('/booking', { data: booking });
     }
 
-    delete(bookingId: number, token?: string): Promise<APIResponse> {
-        return this.request.delete(`/booking/${bookingId}`, { headers: authenticationHeaders(token) });
+    delete(id: number, token?: string): Promise<APIResponse> {
+        return this.request.delete(`/booking/${id}`, { headers: authenticationHeaders(token) });
     }
 
-    getBookings(filters?: { firstname: string; lastname: string; checkin?: string; checkout?: string; }): Promise<APIResponse> {
+    getBookings(filters?: { firstname?: string; lastname?: string; checkin?: string; checkout?: string; }): Promise<APIResponse> {
         return this.request.get('/booking', { params: filters });
     }
 
