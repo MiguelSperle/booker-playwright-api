@@ -1,6 +1,6 @@
 import { test, expect } from '../fixtures';
 import { Booking, buildBooking } from '../data/booking-factory';
-import { daysBefore, daysAfter } from '../utils/date';
+import { subtractDays, addDays } from '../utils/date';
 import { Authentication } from '../api/authentication-client';
 
 test.describe('API Tests - Booking', () => {
@@ -52,8 +52,8 @@ test.describe('API Tests - Booking', () => {
         const response = await cm.onBookingClient().getBookings({
             firstname: bookingCreated.booking.firstname,
             lastname: bookingCreated.booking.lastname,
-            checkin: daysBefore(bookingCreated.booking.bookingdates.checkin, 1),
-            checkout: daysAfter(bookingCreated.booking.bookingdates.checkout, 1)
+            checkin: subtractDays(bookingCreated.booking.bookingdates.checkin, 1),
+            checkout: addDays(bookingCreated.booking.bookingdates.checkout, 1)
         });
 
         expect(response.status()).toBe(200);
