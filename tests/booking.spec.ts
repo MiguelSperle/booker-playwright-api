@@ -1,6 +1,7 @@
 import { test, expect } from '../fixtures';
 import { Booking, buildBooking } from '../data/booking-factory';
 import { daysBefore, daysAfter } from '../utils/date';
+import { Authentication } from '../api/authentication-client';
 
 test.describe('API Tests - Booking', () => {
     test('should create a booking', { tag: '@smoke' }, async ({ cm, bookingTracker }) => {
@@ -65,7 +66,7 @@ test.describe('API Tests - Booking', () => {
     });
 
     test('should delete a booking', { tag: '@smoke' }, async ({ cm, bookingCreated, token, bookingTracker }) => {
-        const response = await cm.onBookingClient().delete(bookingCreated.bookingid, token);
+        const response = await cm.onBookingClient().delete(bookingCreated.bookingid, { token });
 
         bookingTracker.untrack(bookingCreated.bookingid);
 
@@ -73,15 +74,39 @@ test.describe('API Tests - Booking', () => {
         expect(await response.text()).toBe('Created');
     });
 
-    const invalidTokenCases: { scenario: string; token?: string; }[] = [
-        { scenario: 'token is missing', token: undefined },
-        { scenario: 'token is empty', token: '' },
-        { scenario: 'token is invalid', token: 'invalid_token' }
+    test('should partially update a booking', { tag: '@smoke' }, async ({ cm, bookingCreated, token }) => {
+        const newTotalprice: number = 1750;
+        const newAdditionalneeds: string = 'Parking';
+
+        const response = await cm.onBookingClient().partiallyUpdate(bookingCreated.bookingid, { token }, {
+            totalprice: newTotalprice, additionalneeds: newAdditionalneeds
+        });
+
+        expect(response.status()).toBe(200);
+
+        const data: Booking = await response.json();
+
+        expect(data.totalprice).toBe(newTotalprice);
+        expect(data.additionalneeds).toBe(newAdditionalneeds);
+    });
+
+    const unauthorizedCases: { scenario: string; authentication: Authentication; }[] = [
+        { scenario: 'without being authenticated', authentication: 'none' },
+        { scenario: 'with an invalid token', authentication: { token: 'invalid_token' } }
     ];
 
-    for (const { scenario, token } of invalidTokenCases) {
-        test(`should return an error when trying to delete a booking when ${scenario}`, async ({ cm }) => {
-            const response = await cm.onBookingClient().delete(77712, token);
+    for (const { scenario, authentication } of unauthorizedCases) {
+        test(`should return an error when trying to delete a booking ${scenario}`, async ({ cm }) => {
+            const response = await cm.onBookingClient().delete(77712, authentication);
+
+            expect(response.status()).toBe(403);
+            expect(await response.text()).toBe('Forbidden');
+        });
+
+        test(`should return an error when trying to partially update a booking ${scenario}`, async ({ cm }) => {
+            const response = await cm.onBookingClient().partiallyUpdate(77712, authentication, {
+                totalprice: 0, additionalneeds: 'Anything'
+            });
 
             expect(response.status()).toBe(403);
             expect(await response.text()).toBe('Forbidden');

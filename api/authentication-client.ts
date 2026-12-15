@@ -11,6 +11,13 @@ import { Credentials } from '../data/user';
  * são os testes que mudam.
 **/
 
+export type Authentication = { token: string } | 'none';
+
+export const authenticationHeaders = (authentication: Authentication): Record<string, string> => {
+    if (authentication === 'none') return {};
+    return { Cookie: `token=${authentication.token}` };
+};
+
 export class AuthenticationClient {
     constructor(private readonly request: APIRequestContext) { }
 

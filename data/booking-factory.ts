@@ -23,6 +23,6 @@ export const buildBooking = (overrides: Partial<Booking> = {}): Booking => ({
     totalprice: faker.number.int({ min: 100, max: 5000 }),
     depositpaid: faker.datatype.boolean(),
     bookingdates: buildBookingDate(),
-    additionalneeds: faker.helpers.arrayElement(['Café da manhã', 'Berço', 'Quarto térreo', 'Estacionamento']),
+    additionalneeds: faker.helpers.arrayElement(['Breakfast', 'Late checkout', 'Airport transfer', 'Extra bed']),
     ...overrides
 });
