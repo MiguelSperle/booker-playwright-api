@@ -18,7 +18,7 @@ export class BookingClient extends BaseClient {
     }
 
     delete(id: number, authorization: Authorization): Promise<APIResponse> {
-        return this.request.delete(`/booking/${id}`, { headers: this.authorizationHeader(authorization) });
+        return this.request.delete(`/booking/${id}`, { headers: this.authorizationHeaders(authorization) });
     }
 
     getBookings(filters?: { firstname: string; lastname: string; checkin: string; checkout: string; }): Promise<APIResponse> {
@@ -30,6 +30,6 @@ export class BookingClient extends BaseClient {
     }
 
     partiallyUpdate(id: number, authorization: Authorization, changes: { totalprice: number; additionalneeds: string; }): Promise<APIResponse> {
-        return this.request.patch(`/booking/${id}`, { data: changes, headers: this.authorizationHeader(authorization) });
+        return this.request.patch(`/booking/${id}`, { data: changes, headers: this.authorizationHeaders(authorization) });
     }
 }
