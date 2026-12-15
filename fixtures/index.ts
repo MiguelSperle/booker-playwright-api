@@ -1,7 +1,7 @@
 import { test as base } from '@playwright/test';
 import { ClientManager } from '../api/manager/client-manager';
 import { user } from '../data/user';
-import { Booking, buildBooking } from '../data/booking-factory';
+import { type Booking, buildBooking } from '../data/booking-factory';
 
 type TestFixtures = {
     cm: ClientManager;
@@ -31,7 +31,7 @@ export const test = base.extend<TestFixtures>({
         });
 
         for (const bookingidCreated of bookingidsCreated) {
-            await cm.onBookingClient().delete(bookingidCreated, token);
+            await cm.onBookingClient().delete(bookingidCreated, { token });
         }
     },
 

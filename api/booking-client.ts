@@ -1,6 +1,6 @@
-import { APIRequestContext, APIResponse } from '@playwright/test';
-import { Booking } from '../data/booking-factory';
-import { Authentication, authenticationHeaders } from './authentication-client';
+import { APIResponse } from '@playwright/test';
+import { Authorization, BaseClient } from './base-client';
+import type { Booking } from '../data/booking-factory';
 
 /**
  * Responsabilidade: saber como chamar os endpoints de autenticação
@@ -12,15 +12,13 @@ import { Authentication, authenticationHeaders } from './authentication-client';
  * são os testes que mudam.
 **/
 
-export class BookingClient {
-    constructor(private readonly request: APIRequestContext) { }
-
+export class BookingClient extends BaseClient {
     create(booking: Booking): Promise<APIResponse> {
         return this.request.post('/booking', { data: booking });
     }
 
-    delete(id: number, authentication: Authentication): Promise<APIResponse> {
-        return this.request.delete(`/booking/${id}`, { headers: authenticationHeaders(authentication) });
+    delete(id: number, authorization: Authorization): Promise<APIResponse> {
+        return this.request.delete(`/booking/${id}`, { headers: this.authorizationHeader(authorization) });
     }
 
     getBookings(filters?: { firstname: string; lastname: string; checkin: string; checkout: string; }): Promise<APIResponse> {
@@ -31,7 +29,7 @@ export class BookingClient {
         return this.request.get(`/booking/${id}`);
     }
 
-    partiallyUpdate(id: number, authentication: Authentication, changes: { totalprice: number; additionalneeds: string; }): Promise<APIResponse> {
-        return this.request.patch(`/booking/${id}`, { data: changes, headers: authenticationHeaders(authentication) });
+    partiallyUpdate(id: number, authorization: Authorization, changes: { totalprice: number; additionalneeds: string; }): Promise<APIResponse> {
+        return this.request.patch(`/booking/${id}`, { data: changes, headers: this.authorizationHeader(authorization) });
     }
 }

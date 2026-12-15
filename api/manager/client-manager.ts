@@ -6,7 +6,7 @@ export class ClientManager {
     private readonly authenticationClient: AuthenticationClient;
     private readonly bookingClient: BookingClient;
 
-    constructor(private readonly request: APIRequestContext) {
+    constructor(request: APIRequestContext) {
         this.authenticationClient = new AuthenticationClient(request);
         this.bookingClient = new BookingClient(request);
     }

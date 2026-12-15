@@ -1,7 +1,7 @@
 import { test, expect } from '../fixtures';
-import { Booking, buildBooking } from '../data/booking-factory';
-import { subtractDays, addDays } from '../utils/date';
-import { Authentication } from '../api/authentication-client';
+import { type Booking, buildBooking } from '../data/booking-factory';
+import { subtractDaysFromDate, addDaysToDate } from '../utils/date';
+import type { Authorization } from '../api/base-client';
 
 test.describe('API Tests - Booking', () => {
     test('should create a booking', { tag: '@smoke' }, async ({ cm, bookingTracker }) => {
@@ -52,8 +52,8 @@ test.describe('API Tests - Booking', () => {
         const response = await cm.onBookingClient().getBookings({
             firstname: bookingCreated.booking.firstname,
             lastname: bookingCreated.booking.lastname,
-            checkin: subtractDays(bookingCreated.booking.bookingdates.checkin, 1),
-            checkout: addDays(bookingCreated.booking.bookingdates.checkout, 1)
+            checkin: subtractDaysFromDate(bookingCreated.booking.bookingdates.checkin, 1),
+            checkout: addDaysToDate(bookingCreated.booking.bookingdates.checkout, 1)
         });
 
         expect(response.status()).toBe(200);
@@ -90,21 +90,21 @@ test.describe('API Tests - Booking', () => {
         expect(data.additionalneeds).toBe(newAdditionalneeds);
     });
 
-    const unauthorizedCases: { scenario: string; authentication: Authentication; }[] = [
-        { scenario: 'without being authenticated', authentication: 'none' },
-        { scenario: 'with an invalid token', authentication: { token: 'invalid_token' } }
+    const unauthorizedCases: { scenario: string; authorization: Authorization; }[] = [
+        { scenario: 'without being authenticated', authorization: 'none' },
+        { scenario: 'with an invalid token', authorization: { token: 'invalid_token' } }
     ];
 
-    for (const { scenario, authentication } of unauthorizedCases) {
+    for (const { scenario, authorization } of unauthorizedCases) {
         test(`should return an error when trying to delete a booking ${scenario}`, async ({ cm }) => {
-            const response = await cm.onBookingClient().delete(77712, authentication);
+            const response = await cm.onBookingClient().delete(77712, authorization);
 
             expect(response.status()).toBe(403);
             expect(await response.text()).toBe('Forbidden');
         });
 
         test(`should return an error when trying to partially update a booking ${scenario}`, async ({ cm }) => {
-            const response = await cm.onBookingClient().partiallyUpdate(77712, authentication, {
+            const response = await cm.onBookingClient().partiallyUpdate(77712, authorization, {
                 totalprice: 0, additionalneeds: 'Anything'
             });
 

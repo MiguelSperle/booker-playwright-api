@@ -1,5 +1,6 @@
-import { APIRequestContext, APIResponse } from '@playwright/test';
-import { Credentials } from '../data/user';
+import { APIResponse } from '@playwright/test';
+import { BaseClient } from './base-client';
+import type { Credentials } from '../data/user';
 
 /**
  * Responsabilidade: saber como chamar os endpoints de autenticação
@@ -11,16 +12,7 @@ import { Credentials } from '../data/user';
  * são os testes que mudam.
 **/
 
-export type Authentication = { token: string } | 'none';
-
-export const authenticationHeaders = (authentication: Authentication): Record<string, string> => {
-    if (authentication === 'none') return {};
-    return { Cookie: `token=${authentication.token}` };
-};
-
-export class AuthenticationClient {
-    constructor(private readonly request: APIRequestContext) { }
-
+export class AuthenticationClient extends BaseClient {
     authenticate(credentials: Credentials): Promise<APIResponse> {
         return this.request.post('/auth', { data: credentials });
     }
