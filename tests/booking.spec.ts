@@ -20,13 +20,15 @@ test.describe('API Tests - Booking', () => {
     });
 
     test('should get booking by unique identifier', { tag: '@smoke' }, async ({ cm, bookingCreated }) => {
-        const response = await cm.onBookingClient().getBooking(bookingCreated.bookingid);
+        const { id, booking } = bookingCreated;
+
+        const response = await cm.onBookingClient().getBooking(id);
 
         expect(response.status()).toBe(200);
 
         const data: Booking = await response.json();
 
-        expect(data).toEqual(bookingCreated.booking);
+        expect(data).toEqual(booking);
     });
 
     test('should return an error when trying to get a booking using a non-existent identifier', async ({ cm }) => {
@@ -37,6 +39,8 @@ test.describe('API Tests - Booking', () => {
     });
 
     test('should get bookings without using any filter options', { tag: '@smoke' }, async ({ cm, bookingCreated }) => {
+        const { id } = bookingCreated;
+
         const response = await cm.onBookingClient().getBookings();
 
         expect(response.status()).toBe(200);
@@ -45,15 +49,17 @@ test.describe('API Tests - Booking', () => {
 
         const bookingids: number[] = data.map(item => item.bookingid);
 
-        expect(bookingids).toContain(bookingCreated.bookingid);
+        expect(bookingids).toContain(id);
     });
 
     test('should get filtered bookings using all available filter options', async ({ cm, bookingCreated }) => {
+        const { id, booking } = bookingCreated;
+
         const response = await cm.onBookingClient().getBookings({
-            firstname: bookingCreated.booking.firstname,
-            lastname: bookingCreated.booking.lastname,
-            checkin: subtractDaysFromDate(bookingCreated.booking.bookingdates.checkin, 1),
-            checkout: addDaysToDate(bookingCreated.booking.bookingdates.checkout, 1)
+            firstname: booking.firstname,
+            lastname: booking.lastname,
+            checkin: subtractDaysFromDate(booking.bookingdates.checkin, 1),
+            checkout: addDaysToDate(booking.bookingdates.checkout, 1)
         });
 
         expect(response.status()).toBe(200);
@@ -62,32 +68,53 @@ test.describe('API Tests - Booking', () => {
 
         const bookingids: number[] = data.map(item => item.bookingid);
 
-        expect(bookingids).toEqual([bookingCreated.bookingid]);
+        expect(bookingids).toEqual([id]);
     });
 
     test('should delete a booking', { tag: '@smoke' }, async ({ cm, bookingCreated, token, bookingTracker }) => {
-        const response = await cm.onBookingClient().delete(bookingCreated.bookingid, { token });
+        const authorization: Authorization = { token };
 
-        bookingTracker.untrack(bookingCreated.bookingid);
+        const { id } = bookingCreated;
+
+        const response = await cm.onBookingClient().delete(id, authorization);
+
+        bookingTracker.untrack(id);
 
         expect(response.status()).toBe(201);
         expect(await response.text()).toBe('Created');
     });
 
     test('should partially update a booking', { tag: '@smoke' }, async ({ cm, bookingCreated, token }) => {
-        const newTotalprice: number = 1750;
-        const newAdditionalneeds: string = 'Parking';
+        const { id } = bookingCreated;
 
-        const response = await cm.onBookingClient().partiallyUpdate(bookingCreated.bookingid, { token }, {
-            totalprice: newTotalprice, additionalneeds: newAdditionalneeds
-        });
+        const authorization: Authorization = { token };
+
+        const changes: { totalprice: number; additionalneeds: string; } = { totalprice: 1750, additionalneeds: 'Parking' };
+
+        const response = await cm.onBookingClient().partiallyUpdate(id, authorization, changes);
 
         expect(response.status()).toBe(200);
 
         const data: Booking = await response.json();
 
-        expect(data.totalprice).toBe(newTotalprice);
-        expect(data.additionalneeds).toBe(newAdditionalneeds);
+        expect(data.totalprice).toBe(changes.totalprice);
+        expect(data.additionalneeds).toBe(changes.additionalneeds);
+    });
+
+    test('should completely update a booking', async ({ cm, bookingCreated, token }) => {
+        const { id } = bookingCreated;
+
+        const authorization: Authorization = { token };
+
+        const changes: Booking = buildBooking();
+
+        const response = await cm.onBookingClient().completelyUpdate(id, authorization, changes);
+
+        expect(response.status()).toBe(200);
+
+        const data: Booking = await response.json();
+
+        expect(data).toEqual(changes);
     });
 
     const unauthorizedCases: { scenario: string; authorization: Authorization; }[] = [
@@ -104,9 +131,14 @@ test.describe('API Tests - Booking', () => {
         });
 
         test(`should return an error when trying to partially update a booking ${scenario}`, async ({ cm }) => {
-            const response = await cm.onBookingClient().partiallyUpdate(77712, authorization, {
-                totalprice: 0, additionalneeds: 'Anything'
-            });
+            const response = await cm.onBookingClient().partiallyUpdate(77712, authorization);
+
+            expect(response.status()).toBe(403);
+            expect(await response.text()).toBe('Forbidden');
+        });
+
+        test(`should return an error when trying to completely update a booking ${scenario}`, async ({ cm }) => {
+            const response = await cm.onBookingClient().completelyUpdate(77712, authorization);
 
             expect(response.status()).toBe(403);
             expect(await response.text()).toBe('Forbidden');

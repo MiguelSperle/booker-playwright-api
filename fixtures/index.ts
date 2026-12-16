@@ -2,15 +2,13 @@ import { test as base } from '@playwright/test';
 import { ClientManager } from '../api/manager/client-manager';
 import { user } from '../data/user';
 import { type Booking, buildBooking } from '../data/booking-factory';
+import { type Tracker, useTracker } from './tracker';
 
 type TestFixtures = {
     cm: ClientManager;
     token: string;
-    bookingTracker: {
-        track: (bookingid: number) => void;
-        untrack: (bookingid: number) => void;
-    };
-    bookingCreated: { bookingid: number; booking: Booking; };
+    bookingTracker: Tracker;
+    bookingCreated: { id: number; booking: Booking; };
 };
 
 export const test = base.extend<TestFixtures>({
@@ -23,16 +21,7 @@ export const test = base.extend<TestFixtures>({
     },
 
     bookingTracker: async ({ cm, token }, use) => {
-        const bookingidsCreated = new Set<number>();
-
-        await use({
-            track: (bookingid) => { bookingidsCreated.add(bookingid); },
-            untrack: (bookingid) => { bookingidsCreated.delete(bookingid); }
-        });
-
-        for (const bookingidCreated of bookingidsCreated) {
-            await cm.onBookingClient().delete(bookingidCreated, { token });
-        }
+        await useTracker(use, (id) => cm.onBookingClient().delete(id, { token }));
     },
 
     bookingCreated: async ({ cm, bookingTracker }, use) => {
@@ -42,7 +31,7 @@ export const test = base.extend<TestFixtures>({
 
         bookingTracker.track(data.bookingid);
 
-        await use({ bookingid: data.bookingid, booking: data.booking });
+        await use({ id: data.bookingid, booking: data.booking });
     }
 });
 

@@ -29,7 +29,11 @@ export class BookingClient extends BaseClient {
         return this.request.get(`/booking/${id}`);
     }
 
-    partiallyUpdate(id: number, authorization: Authorization, changes: { totalprice: number; additionalneeds: string; }): Promise<APIResponse> {
+    partiallyUpdate(id: number, authorization: Authorization, changes?: { totalprice: number; additionalneeds: string; }): Promise<APIResponse> {
         return this.request.patch(`/booking/${id}`, { data: changes, headers: this.authorizationHeaders(authorization) });
+    }
+
+    completelyUpdate(id: number, authorization: Authorization, changes?: Booking): Promise<APIResponse> {
+        return this.request.put(`/booking/${id}`, { data: changes, headers: this.authorizationHeaders(authorization) });
     }
 }
