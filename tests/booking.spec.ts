@@ -101,7 +101,7 @@ test.describe('API Tests - Booking', () => {
         expect(data.additionalneeds).toBe(changes.additionalneeds);
     });
 
-    test('should completely update a booking', async ({ cm, bookingCreated, token }) => {
+    test('should completely update a booking', { tag: '@smoke' }, async ({ cm, bookingCreated, token }) => {
         const { id } = bookingCreated;
 
         const authorization: Authorization = { token };
