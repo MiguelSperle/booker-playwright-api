@@ -9,7 +9,8 @@ test.describe('API Tests - Authentication', () => {
 
         const data: { token: string } = await response.json();
 
-        expect(data.token).toBeTruthy();
+        expect(typeof data.token).toBe('string');
+        expect(data.token.length).toBeGreaterThan(0);
     });
 
     const incorrectCredentials: {

@@ -2,12 +2,14 @@ import { test as base } from '@playwright/test';
 import { ClientManager } from '../api/manager/client-manager';
 import { user } from '../data/user';
 import { type Booking, buildBooking } from '../data/booking-factory';
-import { type Tracker, useTracker } from './tracker';
+import { type Authorization } from '../api/base-client';
+
+type CleanupKind = 'booking';
 
 type TestFixtures = {
     cm: ClientManager;
     token: string;
-    bookingTracker: Tracker;
+    cleanup: { add: (kind: CleanupKind, id: number) => void; };
     bookingCreated: { id: number; booking: Booking; };
 };
 
@@ -20,18 +22,27 @@ export const test = base.extend<TestFixtures>({
         await use(await cm.onAuthenticationClient().getToken(user.credentials));
     },
 
-    bookingTracker: async ({ cm, token }, use) => {
-        await useTracker(use, (id) => cm.onBookingClient().delete(id, { token }));
+    cleanup: async ({ cm, token }, use) => {
+        const pending: { kind: CleanupKind; id: number; }[] = [];
+
+        await use({ add: (kind, id) => { pending.push({ kind, id }); } });
+
+        const authorization: Authorization = { token };
+
+        for (const { kind, id } of pending)
+            if (kind === 'booking') await cm.onBookingClient().delete(id, authorization);
     },
 
-    bookingCreated: async ({ cm, bookingTracker }, use) => {
+    bookingCreated: async ({ cm, token }, use) => {
         const response = await cm.onBookingClient().create(buildBooking());
 
         const data: { bookingid: number; booking: Booking } = await response.json();
 
-        bookingTracker.track(data.bookingid);
-
         await use({ id: data.bookingid, booking: data.booking });
+
+        const authorization: Authorization = { token };
+
+        await cm.onBookingClient().delete(data.bookingid, authorization);
     }
 });
 

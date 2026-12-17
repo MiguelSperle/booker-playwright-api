@@ -1,5 +1,6 @@
 import { faker } from '@faker-js/faker';
 import { formatDate } from '../utils/date';
+import { getTestExecutionTag } from '../configuration';
 
 export type Booking = {
     firstname: string;
@@ -18,8 +19,8 @@ const buildBookingDate = (): { checkin: string; checkout: string; } => {
 };
 
 export const buildBooking = (overrides: Partial<Booking> = {}): Booking => ({
-    firstname: `${faker.person.firstName()}${faker.string.alphanumeric({ length: 6, casing: 'lower' })}`,
-    lastname: faker.person.lastName(),
+    firstname: faker.person.firstName(),
+    lastname: getTestExecutionTag(),
     totalprice: faker.number.int({ min: 100, max: 5000 }),
     depositpaid: faker.datatype.boolean(),
     bookingdates: buildBookingDate(),

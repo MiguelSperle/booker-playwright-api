@@ -4,7 +4,7 @@ import { subtractDaysFromDate, addDaysToDate } from '../utils/date';
 import type { Authorization } from '../api/base-client';
 
 test.describe('API Tests - Booking', () => {
-    test('should create a booking', { tag: '@smoke' }, async ({ cm, bookingTracker }) => {
+    test('should create a booking', { tag: '@smoke' }, async ({ cm, cleanup }) => {
         const booking: Booking = buildBooking();
 
         const response = await cm.onBookingClient().create(booking);
@@ -13,19 +13,20 @@ test.describe('API Tests - Booking', () => {
 
         const data: { bookingid: number; booking: Booking; } = await response.json();
 
-        bookingTracker.track(data.bookingid);
+        cleanup.add('booking', data.bookingid);
 
-        expect(data.bookingid).toBeTruthy();
+        expect(typeof data.bookingid).toBe('number');
+        expect(data.bookingid).toBeGreaterThan(0);
         expect(data.booking).toEqual(booking);
     });
 
-    test('should get booking by unique identifier', { tag: '@smoke' }, async ({ cm, bookingCreated }) => {
+    test('should get booking by unique identifier', { tag: '@smoke' }, async ({ cm, cleanup, bookingCreated }) => {
         const { id, booking } = bookingCreated;
 
         const response = await cm.onBookingClient().getBooking(id);
 
         expect(response.status()).toBe(200);
-
+        
         const data: Booking = await response.json();
 
         expect(data).toEqual(booking);
@@ -71,14 +72,12 @@ test.describe('API Tests - Booking', () => {
         expect(bookingids).toEqual([id]);
     });
 
-    test('should delete a booking', { tag: '@smoke' }, async ({ cm, bookingCreated, token, bookingTracker }) => {
+    test('should delete a booking', { tag: '@smoke' }, async ({ cm, bookingCreated, token }) => {
         const authorization: Authorization = { token };
 
         const { id } = bookingCreated;
 
         const response = await cm.onBookingClient().delete(id, authorization);
-
-        bookingTracker.untrack(id);
 
         expect(response.status()).toBe(201);
         expect(await response.text()).toBe('Created');

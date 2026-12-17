@@ -21,7 +21,7 @@ export class BookingClient extends BaseClient {
         return this.request.delete(`/booking/${id}`, { headers: this.authorizationHeaders(authorization) });
     }
 
-    getBookings(filters?: { firstname: string; lastname: string; checkin: string; checkout: string; }): Promise<APIResponse> {
+    getBookings(filters?: { firstname?: string; lastname?: string; checkin?: string; checkout?: string; }): Promise<APIResponse> {
         return this.request.get('/booking', { params: filters });
     }
 
