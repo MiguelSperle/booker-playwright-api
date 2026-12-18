@@ -20,7 +20,7 @@ test.describe('API Tests - Booking', () => {
         expect(data.booking).toEqual(booking);
     });
 
-    test('should get booking by unique identifier', { tag: '@smoke' }, async ({ cm, cleanup, bookingCreated }) => {
+    test('should get booking by unique identifier', { tag: '@smoke' }, async ({ cm, bookingCreated }) => {
         const { id, booking } = bookingCreated;
 
         const response = await cm.onBookingClient().getBooking(id);
