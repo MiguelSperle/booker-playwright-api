@@ -1,5 +1,5 @@
 import { defineConfig } from '@playwright/test';
-import { validateBaseURL } from './utils/validations';
+import { validateBaseURL } from './utils/validation';
 import 'dotenv/config';
 
 export default defineConfig({
