@@ -1,4 +1,4 @@
-# Booker API – Testes de API
+# Restful-Booker – Testes de API
 
 Projeto de automação de Testes de API para [Restful-Booker](https://restful-booker.herokuapp.com/), desenvolvido com **Playwright** e **TypeScript**, utilizando o `request` do Playwright para enviar requisições HTTP diretamente ao back-end.
 
@@ -72,7 +72,7 @@ npx playwright test
 npx playwright test tests/booking-spec.ts
 
 # Executa um teste pelo título
-npx playwright test -g "should create a booking"
+npx playwright test -g "should authenticate the user"
 
 # Abre o relatório da última execução
 npx playwright show-report
