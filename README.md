@@ -1,6 +1,6 @@
 # Restful-Booker – Testes de API
 
-Projeto de automação de Testes de API para [Restful-Booker](https://restful-booker.herokuapp.com/), desenvolvido com **Playwright** e **TypeScript**, utilizando o `request` do Playwright para enviar requisições HTTP diretamente ao back-end. Também aplica boas práticas, como a criação e reutilização de **Fixtures** para compartilhar recursos e preparar os cenários de teste, e **Teardown** para limpar os dados criados após a execução dos testes.
+Projeto de automação de Testes de API para [Restful-Booker](https://restful-booker.herokuapp.com/), desenvolvido com **Playwright** e **TypeScript**, utilizando o `request` do próprio **Playwright** para enviar requisições HTTP diretamente ao back-end. Também aplica boas práticas, como a criação e reutilização de **Fixtures** para compartilhar recursos e preparar os cenários de teste, e **Teardown** para limpar os dados criados após a execução dos testes.
 
 > 📌 **Status:** Concluído.
 
