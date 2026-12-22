@@ -1,4 +1,4 @@
-export const validateBaseURL = (baseURL: string | undefined): string => {
-    if (!baseURL) throw new Error('The baseURL is not configured');
-    return baseURL;
+export const validateEnvironmentVariable = (name: string, value: string | undefined): string => {
+    if (!value) throw new Error(`The ${name} environment variable is not set`);
+    return value;
 };

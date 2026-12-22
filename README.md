@@ -6,15 +6,16 @@ Projeto de automação de Testes de API para [Restful-Booker](https://restful-bo
 
 ---
 
-## 📑 Sumário
+## Sumário
 
-1. [Visão geral](#-visão-geral)
-2. [Pré-requisitos e instalação](#-pré-requisitos-e-instalação)
-3. [Execução dos testes](#-execução-dos-testes)
+1. [Visão geral](#visão-geral)
+2. [Pré-requisitos e instalação](#pré-requisitos-e-instalação)
+3. [Configuração de ambiente](#configuração-de-ambiente)
+4. [Execução dos testes](#execução-dos-testes)
 
 ---
 
-## 🎯 Visão geral
+## Visão geral
 
 O objetivo deste projeto é validar o contrato da API [Restful-Booker](https://restful-booker.herokuapp.com/), que simula um sistema de reservas de hotel.
 
@@ -36,7 +37,7 @@ Ao final de cada execução, as reservas criadas pelos testes são removidas do 
 
 ---
 
-## ✅ Pré-requisitos e instalação
+## Pré-requisitos e instalação
 
 [Node.js](https://nodejs.org) (recomenda-se a versão LTS).
 
@@ -51,7 +52,17 @@ npm install
 
 ---
 
-## ▶️ Execução dos testes
+## Configuração de ambiente
+
+Crie um arquivo `.env` na raiz do projeto com o seguinte conteúdo:
+
+```env
+BASE_URL=https://restful-booker.herokuapp.com
+```
+
+---
+
+## Execução dos testes
 
 ```bash
 # Executa todos os testes
@@ -66,5 +77,3 @@ npx playwright test -g "should create a booking"
 # Abre o relatório da última execução
 npx playwright show-report
 ```
-
----
