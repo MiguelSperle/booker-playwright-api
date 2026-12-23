@@ -30,7 +30,11 @@ export const test = base.extend<TestFixtures>({
         const authorization: Authorization = { token };
 
         for (const { kind, id } of pending)
-            if (kind === 'booking') await cm.onBookingClient().delete(id, authorization);
+            try {
+                if (kind === 'booking') await cm.onBookingClient().delete(id, authorization);
+            } catch (error) {
+                console.warn(`An error occurred when trying to delete the ${kind} with id ${id}`, error);
+            }
     },
 
     bookingCreated: async ({ cm, token }, use) => {
