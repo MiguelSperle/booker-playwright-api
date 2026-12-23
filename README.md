@@ -1,6 +1,6 @@
-# Restful-Booker – Testes de API
+# Booker – Testes de API
 
-Projeto de automação de Testes de API para [Restful-Booker](https://restful-booker.herokuapp.com/), desenvolvido com **Playwright** e **TypeScript**, utilizando o `request` do próprio **Playwright** para enviar requisições HTTP diretamente ao back-end. Também aplica boas práticas, como a criação e reutilização de **Fixtures** para compartilhar recursos e preparar os cenários de teste, e **Teardown** para limpar os dados criados após a execução dos testes.
+Projeto de automação de Testes de API para [Booker](https://restful-booker.herokuapp.com/), desenvolvido com **Playwright** e **TypeScript**, utilizando o `request` do próprio **Playwright** para enviar requisições HTTP diretamente ao back-end. Também aplica boas práticas, como a criação e reutilização de **Fixtures** para compartilhar recursos e preparar os cenários de teste, e **Teardown** para limpar os dados criados após a execução dos testes.
 
 > 📌 **Status:** Concluído.
 
@@ -17,9 +17,9 @@ Projeto de automação de Testes de API para [Restful-Booker](https://restful-bo
 
 ## Visão geral
 
-O objetivo deste projeto é validar o contrato da API [Restful-Booker](https://restful-booker.herokuapp.com/), que simula um sistema de reservas de hotel.
+O objetivo deste projeto é validar o contrato da API [Booker](https://restful-booker.herokuapp.com/), que simula um sistema de reservas de hotel.
 
-Esse projeto contém 21 cenários de teste automatizados, que abrangem sete operações HTTP, cobrindo autenticação, consultas, criação, atualização e exclusão de reservas, além de casos, como campos não preenchidos, credenciais inválidas e tentativas de acesso sem autenticação ou com token inválido.
+Esse projeto contém 21 cenários de teste automatizados, que abrangem sete operações HTTP, cobrindo autenticação, consultas, criação, atualização e exclusão de reservas, além de situações comuns, como campos não preenchidos, credenciais inválidas e tentativas de executar operações sem autenticação ou com token inválido.
 
 Para cada rota, os testes verificam o *status code* e o *corpo da resposta*. Também verificam os *cenários de erro*, por exemplo, credenciais inválidas no processo de autenticação.
 
