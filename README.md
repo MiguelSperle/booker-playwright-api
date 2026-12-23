@@ -19,18 +19,8 @@ Projeto de automação de Testes de API para [Restful-Booker](https://restful-bo
 
 O objetivo deste projeto é validar o contrato da API [Restful-Booker](https://restful-booker.herokuapp.com/), que simula um sistema de reservas de hotel.
 
-Esse projeto contém 21 cenários de teste automatizados, que abrangem sete operações HTTP.
- 
-| Método | Rota | O que é validado |
-|---|---|---|
-| `POST` | `/auth` | Geração do token de autenticação |
-| `GET` | `/booking` | Listagem de reservas e filtros |
-| `GET` | `/booking/:id` | Consulta de uma reserva específica |
-| `POST` | `/booking` | Criação de uma reserva |
-| `PUT` | `/booking/:id` | Atualização completa de uma reserva (exige autenticação) |
-| `PATCH` | `/booking/:id` | Atualização parcial de uma reserva (exige autenticação) |
-| `DELETE` | `/booking/:id` | Remoção de uma reserva (exige autenticação) |
- 
+Esse projeto contém 21 cenários de teste automatizados, que abrangem sete operações HTTP, cobrindo autenticação, consultas, criação, atualização e exclusão de reservas, além de casos, como campos não preenchidos, credenciais inválidas e tentativas de acesso sem autenticação ou com token inválido.
+
 Para cada rota, os testes verificam o *status code* e o *corpo da resposta*. Também verificam os *cenários de erro*, por exemplo, credenciais inválidas no processo de autenticação.
 
 ---
