@@ -2,7 +2,7 @@
 
 Projeto de automação de Testes de API para [Booker](https://restful-booker.herokuapp.com/), desenvolvido com **Playwright** e **TypeScript**, utilizando o `request` do próprio **Playwright** para enviar requisições HTTP diretamente ao back-end. Também aplica boas práticas, como a criação e reutilização de **Fixtures** para compartilhar recursos e preparar os cenários de teste, e **Teardown** para limpar os dados criados após a execução dos testes.
 
-> 📌 **Status:** Concluído.
+> 📌 **status:** concluído.
 
 ---
 
