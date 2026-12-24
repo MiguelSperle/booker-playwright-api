@@ -6,7 +6,7 @@ Projeto de automação de Testes de API para [Booker](https://restful-booker.her
 
 ---
 
-## Sumário
+## 📑 Sumário
 
 1. [Visão geral](#visão-geral)
 2. [Pré-requisitos e instalação](#pré-requisitos-e-instalação)
