@@ -17,8 +17,8 @@ test.describe('API Tests - Authentication', () => {
         scenario: string; username: string; password: string;
     }[] = [
             { scenario: 'all fields are empty', username: '', password: '' },
-            { scenario: 'the username field is empty', username: '', password: user.credentials.username },
-            { scenario: 'the password field is empty', username: user.credentials.username, password: '' }
+            { scenario: 'the "username" field is empty', username: '', password: user.credentials.username },
+            { scenario: 'the "password" field is empty', username: user.credentials.username, password: '' }
         ];
 
     for (const { scenario, username, password } of emptyAuthenticationFields) {
