@@ -1,5 +1,5 @@
 import { test, expect } from '../fixtures';
-import { user } from '../data/user';
+import { Credentials, user } from '../data/user';
 
 test.describe('API Tests - Authentication', () => {
     test('should authenticate the user', { tag: '@smoke' }, async ({ cm }) => {
@@ -13,17 +13,15 @@ test.describe('API Tests - Authentication', () => {
         expect(data.token.length).toBeGreaterThan(0);
     });
 
-    const emptyAuthenticationFields: {
-        scenario: string; username: string; password: string;
-    }[] = [
-            { scenario: 'all fields are empty', username: '', password: '' },
-            { scenario: 'the "username" field is empty', username: '', password: user.credentials.username },
-            { scenario: 'the "password" field is empty', username: user.credentials.username, password: '' }
-        ];
+    const emptyAuthenticationFields: { scenario: string; credentials: Credentials; }[] = [
+        { scenario: 'all fields are empty', credentials: { username: '', password: '' } },
+        { scenario: 'the "username" field is empty', credentials: { username: '', password: user.credentials.username } },
+        { scenario: 'the "password" field is empty', credentials: { username: user.credentials.username, password: '' } }
+    ];
 
-    for (const { scenario, username, password } of emptyAuthenticationFields) {
+    for (const { scenario, credentials } of emptyAuthenticationFields) {
         test(`should return an error when trying to authenticate the user when ${scenario}`, async ({ cm }) => {
-            const response = await cm.onAuthenticationClient().authenticate({ username, password });
+            const response = await cm.onAuthenticationClient().authenticate(credentials);
 
             expect(response.status()).toBe(200);
 
@@ -33,17 +31,15 @@ test.describe('API Tests - Authentication', () => {
         });
     }
 
-    const incorrectAuthenticationCredentials: {
-        scenario: string; username: string; password: string;
-    }[] = [
-            { scenario: 'an incorrect password', username: user.credentials.username, password: 'incorrect_password' },
-            { scenario: 'an incorrect username', username: 'incorrect_username', password: user.credentials.password },
-            { scenario: 'an incorrect username and password', username: 'incorrect_username', password: 'incorrect_password' }
-        ];
+    const incorrectAuthenticationCredentials: { scenario: string; credentials: Credentials; }[] = [
+        { scenario: 'an incorrect password', credentials: { username: user.credentials.username, password: 'incorrect_password' } },
+        { scenario: 'an incorrect username', credentials: { username: 'incorrect_username', password: user.credentials.password } },
+        { scenario: 'an incorrect username and password', credentials: { username: 'incorrect_username', password: 'incorrect_password' } }
+    ];
 
-    for (const { scenario, username, password } of incorrectAuthenticationCredentials) {
+    for (const { scenario, credentials } of incorrectAuthenticationCredentials) {
         test(`should return an error when trying to authenticate the user with ${scenario}`, async ({ cm }) => {
-            const response = await cm.onAuthenticationClient().authenticate({ username, password });
+            const response = await cm.onAuthenticationClient().authenticate(credentials);
 
             expect(response.status()).toBe(200);
 
