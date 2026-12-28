@@ -19,7 +19,7 @@ Projeto de automação de Testes de API para [Booker](https://restful-booker.her
 
 O objetivo deste projeto é validar o contrato da API [Booker](https://restful-booker.herokuapp.com/), que simula um sistema de reservas de hotel.
 
-Esse projeto contém 21 cenários de teste automatizados, que abrangem sete operações HTTP, cobrindo autenticação, consultas, criação, atualização e exclusão de reservas, além de situações comuns, como campos não preenchidos, credenciais inválidas e tentativas de executar operações sem autenticação ou com token inválido.
+Esse projeto contém 21 testes automatizados, que abrangem sete operações HTTP, cobrindo autenticação, consultas, criação, atualização e exclusão de reservas, além de situações comuns, como campos não preenchidos, credenciais inválidas e tentativas de executar operações sem autenticação ou com token inválido.
 
 Para cada rota, os testes verificam o **status code** e o **corpo da resposta**.
 
