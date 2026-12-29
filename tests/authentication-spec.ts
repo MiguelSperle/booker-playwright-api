@@ -1,5 +1,5 @@
 import { test, expect } from '../fixtures';
-import { Credentials, user } from '../data/user';
+import { type Credentials, user } from '../data/user';
 
 test.describe('API Tests - Authentication', () => {
     test('should authenticate the user', { tag: '@smoke' }, async ({ cm }) => {
