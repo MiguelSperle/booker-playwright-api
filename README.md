@@ -1,6 +1,6 @@
-# Booker – Testes de API
+# Restful-Booker – Testes de API
 
-Projeto de automação de Testes de API para [Booker](https://restful-booker.herokuapp.com/), desenvolvido com **Playwright** e **TypeScript**, utilizando o `request` do próprio **Playwright** para enviar requisições HTTP diretamente ao back-end. Também aplica boas práticas, como a criação e reutilização de **Fixtures** para compartilhar recursos e preparar os testes, e **Teardown** para limpar os dados criados após a execução dos testes.
+Projeto de automação de Testes de API para a API [Restful-Booker](https://restful-booker.herokuapp.com/), desenvolvido com **Playwright** e **TypeScript**, utilizando o `request` do próprio **Playwright** para enviar requisições HTTP diretamente ao back-end. Também aplica boas práticas, como a criação e reutilização de **Fixtures** para compartilhar recursos e preparar os testes, e **Teardown** para limpar os dados criados após a execução dos testes.
 
 > 📌 **status:** concluído.
 
@@ -17,7 +17,7 @@ Projeto de automação de Testes de API para [Booker](https://restful-booker.her
 
 ## Visão geral
 
-O objetivo deste projeto é validar o contrato da API [Booker](https://restful-booker.herokuapp.com/), que simula um sistema de reservas de hotel.
+O objetivo deste projeto é validar o contrato da API [Restful-Booker](https://restful-booker.herokuapp.com/), que simula um sistema de reservas de hotel.
 
 Esse projeto contém 21 testes automatizados em sete operações HTTP, cobrindo autenticação, consultas, criação, atualização e exclusão de reservas, além de situações comuns, como campos não preenchidos, credenciais incorretas e tentativas de executar operações específicas sem autenticação ou com token inválido.
 
@@ -32,7 +32,7 @@ Para cada rota, os testes verificam o **status code** e o **corpo da resposta**.
 ```bash
 # 1. Clona o repositório
 git clone <repository-url>
-cd booker-playwright-api
+cd restful-booker-playwright-api
 
 # 2. Instala as dependências
 npm install
